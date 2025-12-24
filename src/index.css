@@ -1,0 +1,255 @@
+@import "tailwindcss";
+
+@import url("https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap");
+
+/* ------------------------------ Base Variables ------------------------------ */
+:root {
+  --background: 0 0% 98%;
+  --foreground: 220 20% 10%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 220 20% 10%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 220 20% 10%;
+
+  --primary: 175 80% 40%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 220 10% 92%;
+  --secondary-foreground: 220 20% 25%;
+
+  --muted: 220 10% 94%;
+  --muted-foreground: 220 10% 45%;
+
+  --accent: 260 70% 55%;
+  --accent-foreground: 0 0% 100%;
+
+  --destructive: 0 70% 50%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 220 10% 88%;
+  --input: 220 10% 88%;
+  --ring: 175 80% 40%;
+
+  --radius: 0.75rem;
+
+  --glow-primary: 175 80% 50%;
+  --glass: 0 0% 100%;
+  --glass-border: 220 10% 85%;
+  --warning: 45 90% 50%;
+
+  --gradient-hero: linear-gradient(
+    135deg,
+    hsl(175 80% 45%) 0%,
+    hsl(200 80% 55%) 50%,
+    hsl(260 70% 55%) 100%
+  );
+  --gradient-card: linear-gradient(
+    145deg,
+    hsl(0 0% 100%) 0%,
+    hsl(220 10% 96%) 100%
+  );
+  --gradient-text: linear-gradient(
+    90deg,
+    hsl(175 80% 40%) 0%,
+    hsl(200 80% 50%) 50%,
+    hsl(260 70% 50%) 100%
+  );
+
+  --shadow-glow: 0 0 60px hsl(175 80% 50% / 0.15);
+  --shadow-card: 0 25px 50px -12px hsl(220 20% 10% / 0.1);
+  --shadow-elevated: 0 20px 40px -15px hsl(220 20% 10% / 0.15);
+}
+
+.dark {
+  --background: 220 20% 4%;
+  --foreground: 210 20% 95%;
+
+  --card: 220 20% 8%;
+  --card-foreground: 210 20% 95%;
+
+  --popover: 220 20% 8%;
+  --popover-foreground: 210 20% 95%;
+
+  --primary: 175 80% 50%;
+  --primary-foreground: 220 20% 4%;
+
+  --secondary: 220 15% 15%;
+  --secondary-foreground: 210 20% 85%;
+
+  --muted: 220 15% 12%;
+  --muted-foreground: 215 15% 55%;
+
+  --accent: 175 80% 50%;
+  --accent-foreground: 220 20% 4%;
+
+  --destructive: 0 70% 50%;
+  --destructive-foreground: 210 40% 98%;
+
+  --border: 220 15% 18%;
+  --input: 220 15% 18%;
+  --ring: 175 80% 50%;
+
+  --glow-primary: 175 80% 60%;
+  --glass: 220 20% 10%;
+  --glass-border: 220 15% 25%;
+  --warning: 45 90% 55%;
+
+  --gradient-hero: linear-gradient(
+    135deg,
+    hsl(175 80% 50%) 0%,
+    hsl(200 80% 60%) 50%,
+    hsl(260 70% 60%) 100%
+  );
+  --gradient-card: linear-gradient(
+    145deg,
+    hsl(220 20% 10%) 0%,
+    hsl(220 20% 6%) 100%
+  );
+  --gradient-text: linear-gradient(
+    90deg,
+    hsl(175 80% 60%) 0%,
+    hsl(200 80% 70%) 50%,
+    hsl(260 70% 70%) 100%
+  );
+
+  --shadow-glow: 0 0 60px hsl(175 80% 50% / 0.2);
+  --shadow-card: 0 25px 50px -12px hsl(0 0% 0% / 0.5);
+  --shadow-elevated: 0 20px 40px -15px hsl(0 0% 0% / 0.4);
+}
+
+/* ------------------------------ Base Styles ------------------------------ */
+* {
+  border: 1px solid hsl(var(--border));
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ------------------------------ Components ------------------------------ */
+.glass-panel {
+  background-color: hsl(var(--glass) / 0.6);
+  backdrop-filter: blur(1rem);
+  border: 1px solid hsl(var(--glass-border) / 0.5);
+  border-radius: 2rem;
+}
+
+.text-gradient {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glow-effect {
+  box-shadow: var(--shadow-glow);
+}
+
+.hover-lift {
+  transition: all 0.5s ease-out;
+}
+
+.hover-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-glow), var(--shadow-elevated);
+}
+
+.geometric-shape {
+  position: absolute;
+  border-radius: 1rem;
+  opacity: 0.2;
+  background: var(--gradient-hero);
+  filter: blur(1px);
+}
+
+.section-padding {
+  padding: 6rem 1.5rem;
+}
+
+.nav-link {
+  position: relative;
+  color: hsl(var(--muted-foreground));
+  transition: color 0.3s;
+}
+
+.nav-link:hover {
+  color: hsl(var(--foreground));
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -0.25rem;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: hsl(var(--primary));
+  transition: width 0.3s;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.timeline-card {
+  position: relative;
+  padding: 1.5rem;
+  border-radius: 2rem;
+  background-color: hsl(var(--card));
+  border: 1px solid hsl(var(--border) / 0.5);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.timeline-card:hover {
+  box-shadow: var(--shadow-glow), var(--shadow-elevated);
+}
+
+.bento-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 3rem;
+  background-color: hsl(var(--card));
+  border: 1px solid hsl(var(--border) / 0.3);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bento-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s;
+  background: var(--gradient-hero);
+}
+
+.bento-card:hover::before {
+  opacity: 0.05;
+}
+
+.bento-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: var(--shadow-glow), var(--shadow-elevated);
+}
+
+/* ------------------------------ Utilities ------------------------------ */
+.animation-delay-200 {
+  animation-delay: 200ms;
+}
+.animation-delay-400 {
+  animation-delay: 400ms;
+}
+.animation-delay-600 {
+  animation-delay: 600ms;
+}
